@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast Dashboard</title>
+    <!-- Link to Google Fonts for a nice typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to our CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Weather Forecast</h1>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="city-input" placeholder="Enter a City Name...">
+                    <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <div class="separator">or</div>
+                <button id="current-location-btn">Use My Location</button>
+                <div class="recent-searches">
+                    <select id="recent-cities-dropdown" style="display: none;">
+                        <option value="" disabled selected>Recent Searches</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <main class="weather-display">
+            <section class="current-weather" id="current-weather-container">
+                <!-- Current weather data will be injected here -->
+                <div class="placeholder">Search for a city or use your location to see the weather.</div>
+            </section>
+            
+            <section class="forecast">
+                <h2>5-Day Forecast</h2>
+                <div class="forecast-cards" id="forecast-container">
+                    <!-- 5-day forecast cards will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom Error Modal -->
+    <div id="error-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <i class="fa-solid fa-circle-exclamation error-icon"></i>
+            <h2>Oops!</h2>
+            <p id="error-message"></p>
+        </div>
+    </div>
+    
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

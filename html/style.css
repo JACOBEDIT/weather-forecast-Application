@@ -1,0 +1,180 @@
+/* General Styling & CSS Variables */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --background-color: #ecf0f1;
+    --card-bg-color: rgba(255, 255, 255, 0.9);
+    --text-color: #333;
+    --light-text-color: #7f8c8d;
+    --shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background-image 0.5s ease-in-out;
+}
+
+/* Dynamic Backgrounds */
+body.rainy-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1515694346937-94d85e41e622?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8cmFpbnx8fHx8fDE2ODAwMDAwMDA&ixlib=rb-4.0.3&q=80&w=1080');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Add other background styles as needed (e.g., .sunny-bg, .cloudy-bg) */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    background: var(--card-bg-color);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px 30px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    display: flex;
+    flex-grow: 1;
+    max-width: 400px;
+}
+
+#city-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 25px 0 0 25px;
+    font-size: 1rem;
+    outline: none;
+}
+
+#search-btn {
+    padding: 10px 20px;
+    border: none;
+    background-color: var(--secondary-color);
+    color: white;
+    cursor: pointer;
+    border-radius: 0 25px 25px 0;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+#search-btn:hover { background-color: #34495e; }
+
+.separator { font-style: italic; }
+
+#current-location-btn, #recent-cities-dropdown {
+    padding: 10px 20px;
+    border: 2px solid white;
+    background-color: transparent;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+#current-location-btn:hover { background-color: white; color: var(--primary-color); }
+#recent-cities-dropdown { -webkit-appearance: none; appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 15px center; background-size: 1em; }
+
+
+/* Main Weather Display */
+.weather-display {
+    display: flex;
+    padding: 30px;
+    gap: 30px;
+}
+
+.current-weather {
+    flex-basis: 40%;
+    background: linear-gradient(135deg, #5dade2, #2e86c1);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.current-weather .placeholder { align-self: center; margin: auto; text-align: center; font-size: 1.2rem; }
+.current-header { display: flex; justify-content: space-between; align-items: center; }
+.current-header h2 { font-size: 1.8rem; }
+.current-body { text-align: center; margin: 20px 0; }
+.current-body img { width: 120px; }
+.current-temp { font-size: 4rem; font-weight: 700; position: relative; }
+.temp-toggle { font-size: 1.5rem; font-weight: 500; cursor: pointer; color: #f1c40f; position: absolute; top: 10px; right: -35px; }
+.current-desc { font-size: 1.2rem; margin-top: -10px; }
+.current-footer .details { display: flex; justify-content: space-around; text-align: center; }
+.details .param { font-size: 0.9rem; }
+.details .value { font-size: 1.2rem; font-weight: 600; }
+
+.forecast { flex-basis: 60%; }
+.forecast h2 { color: var(--secondary-color); margin-bottom: 20px; }
+.forecast-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; }
+
+.forecast-card {
+    background-color: #f8f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.forecast-card:hover { transform: translateY(-5px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.forecast-card .date { font-weight: 600; margin-bottom: 10px; }
+.forecast-card img { width: 50px; margin-bottom: 10px; }
+.forecast-card .info { font-size: 0.9rem; margin-top: 5px; color: var(--light-text-color); }
+.forecast-card .info i { color: var(--primary-color); }
+
+/* Error Modal */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; padding: 30px 40px; border-radius: 15px; text-align: center; position: relative; max-width: 400px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); animation: slide-down 0.4s ease-out; }
+@keyframes slide-down { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #aaa; }
+.error-icon { font-size: 3rem; color: #e74c3c; margin-bottom: 15px; }
+#error-message { margin-top: 10px; }
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .weather-display { flex-direction: column; }
+    .current-weather, .forecast { flex-basis: 100%; }
+}
+@media (max-width: 768px) {
+    .container { margin: 10px; padding: 0; }
+    header, .weather-display { padding: 20px; }
+    .search-container { flex-direction: column; }
+    .search-box { width: 100%; }
+    .current-temp { font-size: 3rem; }
+    .temp-toggle { right: -30px; }
+}
